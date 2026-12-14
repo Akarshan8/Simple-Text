@@ -1,34 +1,33 @@
  SimpleText - Text Simplifier
 
-SimpleText is a small Python project that helps to make difficult text easier to understand by replacing difficult words with simple words.
+SimpleText is a small project that helps to make difficult text easier to understand by replacing difficult words with simple words. I made this project using Python and also made an online version so others can try it without installing anything.
 
-I made this project while learning Python. It uses Tkinter for the interface and Python for simplifying the text.
-
-Features
+ Features
 
 - Simplifies difficult words.
 - Counts words, characters and sentences.
-- Has Run and Clear buttons.
 - Shows the simplified text separately.
+- Has Run and Clear buttons.
 - Checks for empty input.
 
-How to Run
+ Desktop Version
 
-1. Download the project.
-2. Open the folder in VS Code.
-3. Open the terminal.
-4. Run:
+The desktop version is made using Python and Tkinter. It runs on a computer and does not need an internet connection to simplify text.
 
-```bash
-py main.py
-```
+ Online Version
 
-Files
+The online version works directly in a web browser. People can enter their text and try the simplification feature without downloading or installing Python.
 
-- `main.py` - Main application.
-- `simplifier.py` - Text simplification function.
+Live Demo: https://simple-test.oneapp.dev/
 
- Note
+ Made With
 
-This is a desktop application, so it runs on a computer using Python. It does not require an internet connection to simplify text.
+- Python
+- Tkinter
+- HTML
+- CSS
+- JavaScript
 
+ About
+
+I made this project while learning Python. I wanted to make something that could help people understand difficult text easily. After making the desktop version, I also made an online version so other people can use it from their browser.
