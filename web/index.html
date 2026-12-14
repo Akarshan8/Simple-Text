@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimpleText - Text Simplifier</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F4F5F7;
+      color: #222222;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 25px 24px 40px; }
+    h1 { font-size: 34px; text-align: center; margin: 0 0 6px; }
+    .description { text-align: center; color: #666666; font-size: 15px; margin: 0 0 28px; }
+    label, h2 { display: block; font-size: 16px; font-weight: bold; color: #333333; margin: 0 0 8px; }
+    h2 { margin-top: 18px; }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 10px;
+      font: 15px Arial, Helvetica, sans-serif;
+      color: #222222;
+      background: white;
+      border: 1px solid #999999;
+      resize: vertical;
+    }
+    .counts { text-align: right; color: #666666; font-size: 13px; margin: 6px 0 0; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 18px; }
+    button {
+      width: 160px;
+      padding: 10px 0;
+      font: bold 15px Arial, Helvetica, sans-serif;
+      border: none;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #4A7DFF; outline-offset: 2px; }
+    #run { background: #333333; color: white; }
+    #clear, #copy { background: #DDDDDD; color: #222222; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SimpleText</h1>
+    <p class="description">Make your text easier to read and understand</p>
+
+    <label for="input">Enter your text:</label>
+    <textarea id="input"></textarea>
+    <p class="counts" id="counts" aria-live="polite">Words: 0 | Characters: 0 | Sentences: 0</p>
+
+    <h2><label for="output">Simplified text:</label></h2>
+    <textarea id="output" readonly></textarea>
+
+    <div class="buttons">
+      <button id="run" type="button">Run</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="copy" type="button">Copy</button>
+    </div>
+  </main>
+
+  <script src="simplifier.js"></script>
+  <script>
+    const input = document.getElementById("input");
+    const output = document.getElementById("output");
+    const counts = document.getElementById("counts");
+    const copyButton = document.getElementById("copy");
+
+    function countWords() {
+      const text = input.value;
+      const words = text.split(/\s+/).filter(Boolean).length;
+      const sentences = (text.match(/[.!?]/g) || []).length;
+      counts.textContent =
+        "Words: " + words + " | Characters: " + text.length + " | Sentences: " + sentences;
+    }
+
+    input.addEventListener("input", countWords);
+
+    document.getElementById("run").addEventListener("click", () => {
+      const text = input.value.trim();
+      output.value = text === "" ? "Please enter some text first." : simplifyText(text);
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      input.value = "";
+      output.value = "";
+      countWords();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copyButton.textContent = "Copied!";
+      } catch {
+        output.select();
+        copyButton.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (copyButton.textContent = "Copy"), 1500);
+    });
+  </script>
+</body>
+</html>
