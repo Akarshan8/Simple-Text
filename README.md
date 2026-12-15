@@ -31,3 +31,7 @@ Live Demo: https://simple-test.oneapp.dev/
  About
 
 I made this project while learning Python. I wanted to make something that could help people understand difficult text easily. After making the desktop version, I also made an online version so other people can use it from their browser.
+
+ AI Declaration
+
+I used AI for some help with understanding errors, fixing problems and getting ideas while making this project. I wrote and worked on the code myself while learning Python and web development.
